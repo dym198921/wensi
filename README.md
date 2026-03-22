@@ -50,11 +50,17 @@ npm run dev
 - ✅ 后端API框架（Mock响应，用于前端开发）
 - ✅ 错误处理和边界条件
 
-**待完成（Day 2-3）：**
-- [ ] 集成 Claude/DeepSeek API
-- [ ] Prompt工程（动态追问逻辑）
-- [ ] 大纲生成逻辑
-- [ ] 端到端测试
+**Day 2 完成内容：**
+- ✅ 集成 Claude API（使用 Anthropic SDK）
+- ✅ Prompt工程（System Prompt + 动态追问逻辑）
+- ✅ 大纲生成服务（基于对话历史个性化生成）
+- ✅ Mock/Live 双模式（无API Key时自动降级）
+- ✅ API 测试脚本
+
+**待完成（Day 3）：**
+- [ ] 端到端测试验证
+- [ ] Prompt 调优（基于实际测试反馈）
+- [ ] 数据分析埋点
 
 ## 技术栈
 
