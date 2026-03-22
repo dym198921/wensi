@@ -32,16 +32,39 @@
 **Priority:** High — 本周验证阶段就必须有
 
 ### TODO: 降级策略细化
+**Status:** ✅ 已完成（Day 2）
 **Context:** AI写作助手单篇验证版
-**Background:** 审查识别到API超时/失败场景需要处理，但设计文档未详细定义行为。
-**What:** 定义并实现在以下场景的降级行为：
-- Claude API响应超时（>15秒）：显示友好提示+提供"跳过，直接看大纲"选项
-- API限流/错误：显示"AI有点忙，休息一下再试"+重试按钮
-- 网络断开：检测online事件，恢复后自动重试
-**Why:** 孩子使用时不应因技术故障而困惑或沮丧
-**Pros:** 提升鲁棒性，避免负面体验
-**Cons:** 需要额外错误处理代码和UI状态
-**Blocked by:** 基础API调用完成
-**Priority:** Medium — 上线前必须完成，但验证阶段可手工监控
+**Background:** 审查识别到API超时/失败场景需要处理。
+**Completed:**
+- ✅ 15秒API超时处理（前端 AbortController）
+- ✅ 网络错误检测和友好提示
+- ✅ Mock/Live 自动降级模式（无API Key时使用Mock数据）
+- ✅ 后端API错误处理（try-catch + 错误码）
+**Remaining:**
+- [ ] 前端在线状态检测（online/offline事件）
+- [ ] "直接看大纲"的强制结束选项
+
+### TODO: Prompt版本管理
+**Status:** 🔄 部分完成（Day 2）
+**Completed:**
+- ✅ System Prompt 提取到独立文件 `prompts/system.txt`
+- ✅ 代码中动态加载prompt，支持热更新
+**Remaining:**
+- [ ] Prompt版本号标记和git标签
+- [ ] A/B测试框架支持
+- [ ] Prompt效果评估机制
 
 ## Completed
+
+### Day 1: 基础框架（2026-03-22）
+- ✅ 前端页面结构（输入/问答/大纲）
+- ✅ localStorage状态管理
+- ✅ 后端API框架
+- ✅ 基础错误处理
+
+### Day 2: API集成（2026-03-22）
+- ✅ Claude API SDK集成
+- ✅ Prompt工程（System Prompt + 动态追问）
+- ✅ 大纲生成服务
+- ✅ Mock/Live双模式
+- ✅ API测试脚本
